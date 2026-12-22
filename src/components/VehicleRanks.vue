@@ -47,6 +47,7 @@
 import VehicleModel from './VehicleModel.vue'
 import apiParameters from '@/assets/apiParams.json'
 import vehicleFilter from '@/assets/vehicleFilter.json'
+import { cachedJson } from '@/services/apiCache'
 
 export default {
   components: {
@@ -174,8 +175,7 @@ export default {
     },
 
     getTechtreeVehicles(apiParamBranch) {
-      fetch(apiParameters.url + this.nation + apiParamBranch + this.rank + apiParameters.techtree)
-        .then((res) => res.json())
+      cachedJson(apiParameters.url + this.nation + apiParamBranch + this.rank + apiParameters.techtree)
         .then((data) => {
           // Új filter használata
           this.TechTreeVehicles = data.filter(
@@ -188,21 +188,14 @@ export default {
     },
 
     async getPremiumTreeVehicles(apiParam) {
-      const premiumVehicles = await fetch(
-        apiParameters.url + this.nation + apiParam + this.rank + apiParameters.premium
-      ).then((res) => res.json())
+      // A techtree választ a getTechtreeVehicles-szel közösen használjuk (cache + in-flight dedupe)
+      const [premiumVehicles, squadronVehicles, techtreeVehicles] = await Promise.all([
+        cachedJson(apiParameters.url + this.nation + apiParam + this.rank + apiParameters.premium),
+        cachedJson(apiParameters.url + this.nation + apiParam + this.rank + apiParameters.squadron),
+        cachedJson(apiParameters.url + this.nation + apiParam + this.rank + apiParameters.techtree)
+      ])
 
-      const squadronVehicles = await fetch(
-        apiParameters.url + this.nation + apiParam + this.rank + apiParameters.squadron
-      ).then((res) => res.json())
-
-      const eventVehicles = await fetch(
-        apiParameters.url + this.nation + apiParam + this.rank + apiParameters.techtree
-      )
-        .then((res) => res.json())
-        .then((data) => {
-          return data.filter((vehicle) => vehicle.event !== null)
-        })
+      const eventVehicles = techtreeVehicles.filter((vehicle) => vehicle.event !== null)
 
       // Új filter használata premium járműveknél
       const filteredPremVehicles = [
@@ -221,10 +214,9 @@ export default {
 
       // Lekérjük az API-ból a misplaced vehicles részletes adatait
       const misplacedVehiclesData = await Promise.all(
-        misplacedVehicles.map(async (misplacedVehicle) => {
-          const res = await fetch(apiParameters.urlForOneVehicle + misplacedVehicle.vehicle_id)
-          return res.json()
-        })
+        misplacedVehicles.map((misplacedVehicle) =>
+          cachedJson(apiParameters.urlForOneVehicle + misplacedVehicle.vehicle_id)
+        )
       )
 
       // Az API-ból kapott teljes járműadatok hozzáadása a PremVehicles-hez

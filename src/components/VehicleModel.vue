@@ -2,7 +2,13 @@
   <!--egy darab jármű kártya -->
   <div class="vehicleCard" @click="addToListAs(picked)" v-tooltip.top="$t('hints.addToList')">
     <!--<div class="hoverTip">Add to the list</div>-->
-    <img v-if="data.images" :src="data.images.techtree" alt="Vehicle Image" />
+    <img
+      v-if="data.images"
+      :src="data.images.techtree"
+      alt="Vehicle Image"
+      loading="lazy"
+      decoding="async"
+    />
     <!--<div class="name">{{ data.identifier }}</div> -->
     <!--<div class="name">{{ shortVersionTranslatedName }}</div>-->
     <div class="name">{{ translatedName }}</div>
@@ -19,6 +25,8 @@ import { toast } from 'vue3-toastify'
 import 'vue3-toastify/dist/index.css'
 import apiParams from '@/assets/apiParams.json'
 import { getLocale } from '@/language-selector'
+import { cachedJson } from '@/services/apiCache'
+import { loadUnitNames } from '@/services/unitNames'
 
 export default {
   props: {
@@ -61,8 +69,7 @@ export default {
      */
     async getVehicleData() {
       try {
-        const res = await fetch(apiParams.urlForOneVehicle + this.identifier)
-        const data = await res.json()
+        const data = await cachedJson(apiParams.urlForOneVehicle + this.identifier)
         this.vehiclesData = data
       } catch (err) {
         console.log(err.message)
@@ -140,45 +147,28 @@ export default {
     /**
      * Lekér két különböző fordítást: egy rövid (_1) és egy hosszú (_shop) verziót
      */
-    getTranslatedName(lang, vehiclename, retries = 20) {
-      const parsedCSVData = sessionStorage.getItem('parsedCSVData_v2')
-      // a CSV oszlopa: hu -> hungarian, fr -> french, minden más -> english
-      const field = lang === 'hu' ? 'hungarian' : lang === 'fr' ? 'french' : 'english'
-      const pick = (entry) => entry?.[field] || entry?.english
+    async getTranslatedName(lang, vehiclename) {
+      // a public/units.json formátuma: { "<id>": { en, hu } }; fr nincs a UI-ban, az angol az alap
+      const field = lang === 'hu' ? 'hu' : 'en'
+      const pick = (entry) => entry?.[field] || entry?.en || vehiclename
 
-      // első betöltéskor a CSV aszinkron töltődik a main.ts-ben, ilyenkor várunk rá
-      if ((!parsedCSVData || parsedCSVData === '{}') && retries > 0) {
-        setTimeout(() => this.getTranslatedName(lang, vehiclename, retries - 1), 300)
+      let names
+      try {
+        names = await loadUnitNames()
+      } catch (err) {
+        console.error('Nem sikerült betölteni a járműneveket (units.json):', err)
+        this.translatedName = vehiclename
+        this.shortVersionTranslatedName = vehiclename
         return
       }
 
-      if (parsedCSVData) {
-        const csvData = JSON.parse(parsedCSVData)
+      // Hosszú verzió (_shop)
+      const shortEntry = names[`${vehiclename}_shop`]
+      this.translatedName = shortEntry ? pick(shortEntry) : vehiclename
 
-        // Hosszú verzió (_shop)
-        //FIXME
-        const shopKey = `${vehiclename}_shop`
-        // Rövid verzió (_0)
-        const variantKey = `${vehiclename}_0`
-
-        // Hosszű név (_shop)
-        if (csvData[shopKey]) {
-          this.translatedName = pick(csvData[shopKey])
-        } else {
-          console.warn(`Nem található rövid fordítás a következőhöz: ${vehiclename}`)
-          this.translatedName = vehiclename // Ha nincs fordítás, az eredeti név jelenik meg
-        }
-
-        // Rövid név (_1)
-        if (csvData[variantKey]) {
-          this.shortVersionTranslatedName = pick(csvData[variantKey])
-        } else {
-          console.warn(`Nem található hosszú fordítás a következőhöz: ${vehiclename}`)
-          this.shortVersionTranslatedName = vehiclename // Ha nincs fordítás, az eredeti név jelenik meg
-        }
-      } else {
-        console.error('Nincs CSV adat a sessionStorage-ban!')
-      }
+      // Rövid verzió (_0)
+      const variantEntry = names[`${vehiclename}_0`]
+      this.shortVersionTranslatedName = variantEntry ? pick(variantEntry) : vehiclename
     }
   }
 }

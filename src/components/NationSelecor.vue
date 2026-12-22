@@ -51,6 +51,7 @@
 import VehicleRanks from '@/components/VehicleRanks.vue'
 import apiParams from '@/assets/apiParams.json'
 import nationJson from '@/assets/nations.json'
+import { cachedJson } from '@/services/apiCache'
 
 export default {
   components: {
@@ -173,8 +174,7 @@ export default {
           return
       }
 
-      fetch(apiUrl)
-        .then((res) => res.json())
+      cachedJson(apiUrl)
         .then((data) => {
           this.vehicles = data
           //FIXME
