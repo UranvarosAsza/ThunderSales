@@ -1,89 +1,28 @@
 {
   "updates": [
-    {
-      "name": "Tusk Force",
-      "start_date": "2025-09-23",
-      "version": "2.49"
-    },
-    {
-      "name": "Leviathans",
-      "start_date": "2025-06-25",
-      "version": "2.47"
-    },
-    {
-      "name": "Hornet's Sting",
-      "start_date": "2025-03-18",
-      "version": "2.45"
-    },
-    {
-      "name": "Storm Warning",
-      "start_date": "2024-12-16",
-      "version": "2.43"
-    },
-    {
-      "name": "Firebirds",
-      "start_date": "2024-11-19",
-      "version": "2.41"
-    },
-    {
-      "name": "Dance of Dragons",
-      "start_date": "2024-09-10",
-      "version": "2.39"
-    },
-    {
-      "name": "Seek & Destroy",
-      "start_date": "2024-06-19",
-      "version": "2.37"
-    },
-    {
-      "name": "Alpha Strike",
-      "start_date": "2024-03-13",
-      "version": "2.35"
-    },
-    {
-      "name": "Air Superiority",
-      "start_date": "2023-12-14",
-      "version": "2.33"
-    },
-    {
-      "name": "Kings of Battle",
-      "start_date": "2023-10-31",
-      "version": "2.31"
-    },
-    {
-      "name": "Sons of Attila",
-      "start_date": "2023-09-19",
-      "version": "2.29"
-    },
-    {
-      "name": "La Royale",
-      "start_date": "2023-06-14",
-      "version": "2.27"
-    },
-    {
-      "name": "Sky Guardians",
-      "start_date": "2023-03-07",
-      "version": "2.25"
-    },
-    {
-      "name": "Apex Predators",
-      "start_date": "2022-12-20",
-      "version": "2.23"
-    },
-    {
-      "name": "Fire and Ice",
-      "start_date": "2022-10-26",
-      "version": "2.21"
-    },
-    {
-      "name": "Drone Age",
-      "start_date": "2022-09-14",
-      "version": "2.19"
-    },
-    {
-      "name": "Danger Zone",
-      "start_date": "2022-06-15",
-      "version": "2.17"
-    }
+    { "name": "Spectre 35", "start_date": "2026-12-16", "version": "2.63" },
+    { "name": "Eagle's Shadow", "start_date": "2026-11-11", "version": "2.61" },
+    { "name": "Sky Odyssey", "start_date": "2026-09-16", "version": "2.59" },
+    { "name": "Heavy Cavalry", "start_date": "2026-06-24", "version": "2.57" },
+    { "name": "Ninth Wave", "start_date": "2026-03-18", "version": "2.55" },
+    { "name": "Line of Contact", "start_date": "2025-12-16", "version": "2.53" },
+    { "name": "Spearhead", "start_date": "2025-11-11", "version": "2.51" },
+    { "name": "Tusk Force", "start_date": "2025-09-23", "version": "2.49" },
+    { "name": "Leviathans", "start_date": "2025-06-25", "version": "2.47" },
+    { "name": "Hornet's Sting", "start_date": "2025-03-18", "version": "2.45" },
+    { "name": "Storm Warning", "start_date": "2024-12-16", "version": "2.43" },
+    { "name": "Firebirds", "start_date": "2024-11-19", "version": "2.41" },
+    { "name": "Dance of Dragons", "start_date": "2024-09-10", "version": "2.39" },
+    { "name": "Seek & Destroy", "start_date": "2024-06-19", "version": "2.37" },
+    { "name": "Alpha Strike", "start_date": "2024-03-13", "version": "2.35" },
+    { "name": "Air Superiority", "start_date": "2023-12-14", "version": "2.33" },
+    { "name": "Kings of Battle", "start_date": "2023-10-31", "version": "2.31" },
+    { "name": "Sons of Attila", "start_date": "2023-09-19", "version": "2.29" },
+    { "name": "La Royale", "start_date": "2023-06-14", "version": "2.27" },
+    { "name": "Sky Guardians", "start_date": "2023-03-07", "version": "2.25" },
+    { "name": "Apex Predators", "start_date": "2022-12-20", "version": "2.23" },
+    { "name": "Fire and Ice", "start_date": "2022-10-26", "version": "2.21" },
+    { "name": "Drone Age", "start_date": "2022-09-14", "version": "2.19" },
+    { "name": "Danger Zone", "start_date": "2022-06-15", "version": "2.17" }
   ]
 }
