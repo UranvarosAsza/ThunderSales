@@ -23,7 +23,13 @@ const app = createApp(App)
 
 getLocale() //amint betölt azapp, inicializálunk egy nyelvet cookie-ból vagy default angol
 
-if (!sessionStorage.getItem('parsedCSVData')) {
+// Ugyanezt a kulcsot használja a VehicleModel.vue is (getTranslatedName)
+const CSV_CACHE_KEY = 'parsedCSVData_v2'
+
+// v2: a magyar (hungarian) mezőt is tartalmazza; a régi 'parsedCSVData' kulcsot nem olvassuk.
+// Az üres ('{}') cache-t is újraépítjük, mert az a hibás skipFirstNLines miatt keletkezhetett.
+const cachedCSV = sessionStorage.getItem(CSV_CACHE_KEY)
+if (!cachedCSV || cachedCSV === '{}') {
   // Betöltjük és feldolgozzuk a CSV-t
   fetch(units)
     .then((response) => response.text())
@@ -33,8 +39,7 @@ if (!sessionStorage.getItem('parsedCSVData')) {
         newline: '', // Auto-detect
         quoteChar: '"',
         escapeChar: '"',
-        header: true,
-        skipFirstNLines: 870
+        header: true // a fájl első sora a fejléc (nincs előtag, ezért nincs skipFirstNLines)
       }
 
       //@ts-ignore
@@ -43,19 +48,22 @@ if (!sessionStorage.getItem('parsedCSVData')) {
       //FIXME nem a _1 kell hanem a _0 végü
       // Feldolgozott adatokat alakítsuk kulcs-érték párokká
       //const keyValuePairs: Record<string, string> = {}
-      const keyValuePairs: Record<string, { english: string; french: string }> = {}
+      const keyValuePairs: Record<string, { english: string; french: string; hungarian: string }> =
+        {}
 
       //@ts-ignore
       parsedData.data.forEach((row: any) => {
         const id = row['<ID|readonly|noverify>']
         const englishValue = row['<English>']
         const frenchValue = row['<French>']
+        const hungarianValue = row['<Hungarian>']
 
-        // Csak a "_shop" vagy "_1" végződésű kulcsokat mentjük el
+        // Csak a "_shop" vagy "_0" végződésű kulcsokat mentjük el
         if (id && (id.endsWith('_shop') || id.endsWith('_0'))) {
           keyValuePairs[id] = {
             english: englishValue,
-            french: frenchValue
+            french: frenchValue,
+            hungarian: hungarianValue
           }
         }
       })
@@ -65,8 +73,8 @@ if (!sessionStorage.getItem('parsedCSVData')) {
 
       if (keyValuePairsJSON.length < 5 * 1024 * 1024) {
         // 5MB korlát
-        sessionStorage.setItem('parsedCSVData', keyValuePairsJSON)
-        console.log('parsedCSVData had been saved')
+        sessionStorage.setItem(CSV_CACHE_KEY, keyValuePairsJSON)
+        console.log('CSV translations had been saved')
         //console.log('Parsed key-value pairs: ', keyValuePairs)
       } else {
         console.warn(

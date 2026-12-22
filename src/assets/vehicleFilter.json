@@ -295,7 +295,7 @@
         "vehicle_id": "us_m24_chaffee_tl",
         "place": "PT",
         "shown": true,
-        "rank": 2,
+        "rank": 3,
         "nation": "usa",
         "branch": "ground"
       },
@@ -546,6 +546,22 @@
         "rank": 1,
         "nation": "germany",
         "branch": "air"
+      },
+      {
+        "vehicle_id": "f2a-1_nvidia",
+        "place": "PT",
+        "shown": true,
+        "rank": 1,
+        "nation": "usa",
+        "branch": "air"
+      },
+      {
+        "vehicle_id": "us_m3a1_stuart_nvidia",
+        "place": "PT",
+        "shown": true,
+        "rank": 1,
+        "nation": "usa",
+        "branch": "ground"
       }
     ]
   }

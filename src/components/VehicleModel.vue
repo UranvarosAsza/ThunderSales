@@ -18,6 +18,7 @@
 import { toast } from 'vue3-toastify'
 import 'vue3-toastify/dist/index.css'
 import apiParams from '@/assets/apiParams.json'
+import { getLocale } from '@/language-selector'
 
 export default {
   props: {
@@ -25,7 +26,7 @@ export default {
     data: Object,
     lang: {
       type: String,
-      default: 'en' // Alapértelmezett nyelv
+      default: null // ha nincs megadva, a cookie-ban tárolt nyelvet használjuk
     }
   },
   components: {},
@@ -51,7 +52,7 @@ export default {
     //showPopupListComputed
   },
   mounted() {
-    this.getTranslatedName(this.lang, this.identifier)
+    this.getTranslatedName(this.lang || getLocale(), this.identifier)
   },
   methods: {
     /**
@@ -139,8 +140,17 @@ export default {
     /**
      * Lekér két különböző fordítást: egy rövid (_1) és egy hosszú (_shop) verziót
      */
-    getTranslatedName(lang, vehiclename) {
-      const parsedCSVData = sessionStorage.getItem('parsedCSVData')
+    getTranslatedName(lang, vehiclename, retries = 20) {
+      const parsedCSVData = sessionStorage.getItem('parsedCSVData_v2')
+      // a CSV oszlopa: hu -> hungarian, fr -> french, minden más -> english
+      const field = lang === 'hu' ? 'hungarian' : lang === 'fr' ? 'french' : 'english'
+      const pick = (entry) => entry?.[field] || entry?.english
+
+      // első betöltéskor a CSV aszinkron töltődik a main.ts-ben, ilyenkor várunk rá
+      if ((!parsedCSVData || parsedCSVData === '{}') && retries > 0) {
+        setTimeout(() => this.getTranslatedName(lang, vehiclename, retries - 1), 300)
+        return
+      }
 
       if (parsedCSVData) {
         const csvData = JSON.parse(parsedCSVData)
@@ -148,12 +158,12 @@ export default {
         // Hosszú verzió (_shop)
         //FIXME
         const shopKey = `${vehiclename}_shop`
-        // Rövid verzió (_1)
+        // Rövid verzió (_0)
         const variantKey = `${vehiclename}_0`
 
         // Hosszű név (_shop)
         if (csvData[shopKey]) {
-          this.translatedName = csvData[shopKey][lang === 'fr' ? 'french' : 'english']
+          this.translatedName = pick(csvData[shopKey])
         } else {
           console.warn(`Nem található rövid fordítás a következőhöz: ${vehiclename}`)
           this.translatedName = vehiclename // Ha nincs fordítás, az eredeti név jelenik meg
@@ -161,8 +171,7 @@ export default {
 
         // Rövid név (_1)
         if (csvData[variantKey]) {
-          this.shortVersionTranslatedName =
-            csvData[variantKey][lang === 'fr' ? 'french' : 'english']
+          this.shortVersionTranslatedName = pick(csvData[variantKey])
         } else {
           console.warn(`Nem található hosszú fordítás a következőhöz: ${vehiclename}`)
           this.shortVersionTranslatedName = vehiclename // Ha nincs fordítás, az eredeti név jelenik meg
