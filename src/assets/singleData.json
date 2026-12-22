@@ -258,7 +258,7 @@
   "customizable_presets": [],
   "versions": ["2.37.0.164"],
   "images": {
-    "image": "https://www.wtvehiclesapi.sgambe.serv00.net/assets/images/gladiator_mk1_belgium.png",
-    "techtree": "https://www.wtvehiclesapi.sgambe.serv00.net/assets/techtrees/gladiator_mk1_belgium.png"
+    "image": "https://wtvehiclesapi.duckdns.org/assets/images/gladiator_mk1_belgium.png",
+    "techtree": "https://wtvehiclesapi.duckdns.org/assets/techtrees/gladiator_mk1_belgium.png"
   }
 }

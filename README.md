@@ -4,7 +4,7 @@ ThunderSales is a web-app helping you to calculate the silver lions and golen ea
 
 # API Documentation:
 
-https://wtvehiclesapi.sgambe.serv00.net/docs/
+https://wtvehiclesapi.duckdns.org/docs/
 
 # Toast used:
 

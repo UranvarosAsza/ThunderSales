@@ -28,8 +28,8 @@
     "hull_armor": [],
     "turret_armor": [],
     "images": {
-      "image": "www.wtvehiclesapi.sgambe.serv00.net/assets/images/a_129_cbt.png",
-      "techtree": "www.wtvehiclesapi.sgambe.serv00.net/assets/techtrees/a_129_cbt.png"
+      "image": "wtvehiclesapi.duckdns.org/assets/images/a_129_cbt.png",
+      "techtree": "wtvehiclesapi.duckdns.org/assets/techtrees/a_129_cbt.png"
     }
   },
   {
@@ -61,8 +61,8 @@
     "hull_armor": [],
     "turret_armor": [],
     "images": {
-      "image": "www.wtvehiclesapi.sgambe.serv00.net/assets/images/a_129_d.png",
-      "techtree": "www.wtvehiclesapi.sgambe.serv00.net/assets/techtrees/a_129_d.png"
+      "image": "wtvehiclesapi.duckdns.org/assets/images/a_129_d.png",
+      "techtree": "wtvehiclesapi.duckdns.org/assets/techtrees/a_129_d.png"
     }
   }
 ]
